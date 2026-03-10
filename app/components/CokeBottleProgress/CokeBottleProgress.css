@@ -1,0 +1,27 @@
+.coke-bottle-progress {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    transform: scale(0.6);
+    transition: all 1s ease;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.coke-bottle-progress--center {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(1.4);
+}
+
+.coke-bottle-progress__counter {
+    font-family: 'Montserrat', cursive;
+}
+
+@media (max-width: 768px) {
+    .coke-bottle-progress {
+        left: -40px;
+        top: -40px;
+        transform: scale(0.4);
+    }
+}

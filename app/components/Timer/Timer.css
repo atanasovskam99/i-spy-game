@@ -1,0 +1,19 @@
+.timer {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    font-family: 'Montserrat', serif;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 6px 12px;
+    border-radius: 8px;
+    z-index: 20;
+}
+
+@media (max-width: 768px) {
+    .timer {
+        font-size: 16px;
+    }
+}

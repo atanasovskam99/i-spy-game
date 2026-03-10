@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pixel Paris Treasure Hunt – Coca-Cola I-Spy Game
 
-## Getting Started
+MVP **hidden-object web game** built with **Next.js + Canvas**.  
+Players pan around a large **pixel-art Paris scene** to find a **hidden Coca-Cola treasure crate**.
 
-First, run the development server:
+---
+
+## Running the Project
+
+Install dependencies:
+
+```bash
+npm install
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+# Pixel Paris Treasure Hunt – Coca-Cola I-Spy Game
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+MVP **hidden-object web game** built with **Next.js + Canvas**.  
+Players pan around a large **pixel-art Paris scene** to find a **hidden Coca-Cola treasure crate**.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+## Pages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **`/` – Home Page**
+    - Full-screen hero with pixel Paris backgrounds and buttons to select **Game 1** or **Game 2**.
+    - Headline + subheadline
+    - CTAs in carousel: **Start the Hunt** → `/game`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **`/game` – Game Pages**
+    - Game Pages (/game?variant=1 or /game?variant=2) 
+    - 3 hidden Coca-Cola crate in each
+    - Clicking/collecting all  crates shows **“Found!” overlay** with**Reward** and  **Play Again**
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Assets
+------
+
+*   **Backgrounds:**
+
+  *   Variant 1: public/assets/images/paris1.png
+
+  *   Variant 2: public/assets/images/paris2.png
+
+*   **Crates:**
+
+  *   Variant 1: crate1.png, crate2.png, crate3.png
+
+  *   Variant 2: crate4.png, crate5.png, crate6.png
+
+*   **Reward Bottle:** public/assets/images/reward.png
+
+*   **Audios:**
+*  Pouring sound: public/assets/audio/pour.mp3
+*  Winning sound (public/assets/audio/win.mp3)
+*  Breaking sound (public/assets/audio/break.mp3)
+
+
+Replace with your own images if needed. Ensure crates stand out from the background.
+
+Adjusting Crate Positions
+-------------------------
+
+Crate coordinates are defined in app/game/GamePage.tsx (or your canvas logic):
+
+cratePositions: { [key: number]: { x: number; y: number }[] } = {
+1: [{x:3910,y:2670},{x:4140,y:2040},{x:230,y:2700}],
+2: [{x:1850,y:2100},{x:2550,y:700},{x:5100,y:2550}],
+};
+
+Update these values to reposition the hidden crates for each variant.
+
+Interaction
+-----------
+
+*   **Desktop:** click + drag to pan, click crate to discover
+
+*   **Mobile:** touch drag to pan, tap crate to discover
+
+*   Camera is clamped to background bounds (no blank space)
+
+
+Overlay / Reward
+----------------
+
+*   Found overlay disables background interaction
+
+*   “Play Again” button resets game
+
+*   Reward bottle pops in with animation
+
+*   Bubbles animate along bottle neck
+
+
+Notes
+-----
+
+*   Canvas redraws on pan or discovery – no continuous animation loop required
+
+*   Works on modern Chrome + Safari (desktop & mobile)
+
+*   Minimal UI, retro pixel-art style, nostalgic/playful tone

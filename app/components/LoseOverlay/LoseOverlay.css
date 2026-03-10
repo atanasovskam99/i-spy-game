@@ -1,0 +1,97 @@
+.lose-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.lose-overlay__bottle {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    transform: scale(0.6);
+    transition: all 1s ease;
+}
+
+.lose-overlay__bottle--center {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(1.4);
+    transition: all 1s ease;
+}
+
+.lose-overlay__title {
+    font-family: 'Montserrat', cursive;
+    font-size: 48px;
+    margin-bottom: 20px;
+    color: white;
+    z-index: 15;
+    position: absolute;
+    top: 42%;
+}
+
+.lose-overlay__btn:hover {
+    transform: scale(1.05);
+}
+
+.lose-overlay__bottle .lose-overlay__top-half,
+.lose-overlay__bottle .lose-overlay__bottom-half {
+    transition: transform 0.8s ease-out;
+    transform-origin: 100px 200px;
+}
+
+.lose-overlay__bottle.lose-overlay__bottle--break .lose-overlay__top-half {
+    animation: topBreak 0.8s forwards;
+}
+
+.lose-overlay__bottle.lose-overlay__bottle--break .lose-overlay__bottom-half {
+    animation: bottomBreak 0.8s forwards;
+}
+
+@keyframes topBreak {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translate(-30px, -80px) rotate(-15deg); opacity: 1; }
+}
+
+@keyframes bottomBreak {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translate(20px, 80px) rotate(15deg); opacity: 1; }
+}
+
+.lose-overlay__bottle .lose-overlay__top-half {
+    transform: translateY(-10px);
+}
+
+.lose-overlay__bottle .lose-overlay__bottom-half {
+    transform: translateY(10px);
+}
+
+@media (max-width: 768px) {
+    .lose-overlay__title {
+        font-size: 20px;
+        padding: 0 20px;
+        top: 46%;
+    }
+
+    @keyframes topBreak {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translate(-20px, -150px) rotate(-15deg); opacity: 1; }
+    }
+
+    @keyframes bottomBreak {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translate(20px, 170px) rotate(15deg); opacity: 1; }
+    }
+
+    .lose-overlay__bottle--center {
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+}

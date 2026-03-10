@@ -1,0 +1,151 @@
+.win-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    z-index: 9999;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.win-overlay__container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    animation: fadeIn 0.5s;
+}
+
+.win-overlay__container .action-button {
+    position: absolute;
+    top: 50%;
+}
+
+.win-overlay__container--reward .action-button {
+    position: absolute;
+    top: 75%;
+}
+
+.win-overlay--visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.win-overlay__title {
+    font-family: 'Montserrat', serif;
+    font-size: 3rem;
+    text-align: center;
+}
+
+.win-overlay__bottle-container {
+    position: relative;
+    width: 150px;
+    height: 350px;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.win-overlay__bubble-neck {
+    position: absolute;
+    left: 50%;
+    top: calc(50% - 150px);
+    transform: translateX(-50%);
+    width: 40px;
+    height: 20px;
+    pointer-events: none;
+    z-index: 21;
+}
+
+.win-overlay__bubble {
+    position: absolute;
+    bottom: 0;
+    width: 8px;
+    height: 8px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 50%;
+    animation: neckBubbleRise 2.5s infinite ease-in;
+}
+
+.win-overlay__bubble:nth-child(1){ left:5%; animation-delay:0s; }
+.win-overlay__bubble:nth-child(2){ left:20%; animation-delay:.3s; }
+.win-overlay__bubble:nth-child(3){ left:40%; animation-delay:.6s; width:12px; height:12px; }
+.win-overlay__bubble:nth-child(4){ left:60%; animation-delay:.9s; }
+.win-overlay__bubble:nth-child(5){ left:80%; animation-delay:1.2s; }
+.win-overlay__bubble:nth-child(6){ left:10%; animation-delay:1.5s; }
+.win-overlay__bubble:nth-child(7){ left:30%; animation-delay:1.8s; width:12px; height:12px; }
+.win-overlay__bubble:nth-child(8){ left:50%; animation-delay:.7s; }
+.win-overlay__bubble:nth-child(9){ left:70%; animation-delay:1.1s; }
+.win-overlay__bubble:nth-child(10){ left:90%; animation-delay:.4s; }
+
+@keyframes neckBubbleRise {
+    0% { transform: translateY(0) scale(.5); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-120px) scale(1.2); opacity: 0; }
+}
+.win-overlay__bottle {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%) scale(0);
+    width: 150px;
+    height: auto;
+    animation: bottlePop 1s forwards;
+}
+
+@keyframes bottlePop {
+    0% {
+        transform: translateX(-50%) scale(0) rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        transform: translateX(-50%) scale(1.3) rotate(-5deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-50%) scale(1.2) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+.win-overlay__reward-bottle {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 900px;
+    height: auto;
+    animation: bottlePop 1s forwards;
+    opacity: 0;
+}
+
+@media (max-width: 768px) {
+
+    .win-overlay__title {
+        font-size: 2rem;
+        padding: 0 20px;
+    }
+
+
+    .win-overlay__bubble-neck {
+        top: 50%;
+    }
+
+}
+
+.body--locked {
+    overflow: hidden;
+    height: 100vh;
+    touch-action: none;
+}
+
