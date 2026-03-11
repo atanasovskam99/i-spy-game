@@ -1,4 +1,4 @@
-import React, {useEffect} from "react";
+import React from "react";
 import "./WinOverlay.css";
 import {ActionButton} from "@/app/components/ActionButton/ActionButton";
 

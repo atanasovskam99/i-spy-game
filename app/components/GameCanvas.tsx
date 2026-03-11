@@ -7,7 +7,7 @@ import { GameEngine, Crate, Bubble } from "../game/GameEngine";
 import { Timer } from "./Timer/Timer";
 import { CokeBottleProgress } from "./CokeBottleProgress/CokeBottleProgress";
 import { LoseOverlay } from "./LoseOverlay/LoseOverlay";
-import { WinOverlay } from "@/app/components/WinOverlay/WinOverlay";
+import { WinOverlay } from "./WinOverlay/WinOverlay";
 
 import "./GameCanvas.css";
 
@@ -35,8 +35,12 @@ export const GameCanvas = ({ variant }: GameCanvasProps) => {
 
     useEffect(() => {
         if (showReward && winSoundRef.current) {
-            winSoundRef.current.currentTime = 0; // restart if already played
-            winSoundRef.current.play();
+            try {
+                winSoundRef.current.currentTime = 0;
+                winSoundRef.current.play();
+            } catch (err) {
+                console.warn("Audio playback blocked:", err);
+            }
         }
     }, [showReward]);
 

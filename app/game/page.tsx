@@ -1,15 +1,17 @@
 'use client';
 
-import {GameCanvas} from '../components/GameCanvas'
-import {useSearchParams} from "next/navigation";
+export const dynamic = 'force-dynamic';
 
-export default function GamePage() {
-    const searchParams = useSearchParams();
-    const variant = searchParams.get('variant') || '1'; // default to 1 if none provided
+import { Suspense } from 'react';
+import { LoadingOverlay } from "@/app/components/LoadingOverlay/LoadingOverlay";
+import GamePageWrapper from './GamePageWrapper';
 
+const Page = () => {
     return (
-        <div>
-            <GameCanvas variant={Number(variant)} />
-        </div>
+        <Suspense fallback={<LoadingOverlay/>}>
+            <GamePageWrapper />
+        </Suspense>
     );
 }
+
+export default Page;

@@ -19,7 +19,7 @@ const GAME_VARIANTS = [
     },
 ];
 
-export default function Page() {
+const Page= () => {
     const router = useRouter();
     const [hoveredGame, setHoveredGame] = useState<number | null>(1);
     const [letterOffsets, setLetterOffsets] = useState<number[] | null>(null);
@@ -83,3 +83,5 @@ export default function Page() {
         </div>
     );
 }
+
+export default Page;
